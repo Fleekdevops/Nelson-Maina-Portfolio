@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050510">
+<title>Nelson Maina | Web &amp; Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050510;--bg2:#0b0b1c;--ink:#f5f2ea;--mute:#9a98ad;--gold:#e0b85c;--gold2:#fff1c4;--line:rgba(255,255,255,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "Sora",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+#gl{position:fixed;inset:0;z-index:0;pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;left:0;top:0;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(224,184,92,.13),transparent 65%);pointer-events:none;z-index:1;will-change:transform}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,5vw,3rem)}
+/* nav */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:2rem;padding:.55rem .6rem .55rem 1.3rem;border:1px solid var(--line);border-radius:99px;background:rgba(11,11,28,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);width:max-content;max-width:94vw;margin-top:env(safe-area-inset-top,0px)}
+header b{font-weight:800;letter-spacing:-.02em}
+header a{text-decoration:none;font-size:.88rem;color:var(--mute);transition:color .2s}
+header a:hover{color:var(--ink)}
+header .hire{color:#000;background:var(--gold);padding:.5rem 1.1rem;border-radius:99px;font-weight:500}
+header .hire:hover{color:#000;background:var(--gold2)}
+@media(max-width:640px){header a:not(.hire){display:none}header{gap:1rem}}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.badge{display:inline-flex;gap:.6rem;align-items:center;width:max-content;padding:.4rem .9rem;border:1px solid var(--line);border-radius:99px;font-size:.78rem;color:var(--mute);background:rgba(255,255,255,.03)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#46d37a;box-shadow:0 0 0 0 #46d37a;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(3rem,10.5vw,8.6rem);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:1.4rem 0 1.2rem}
+h1 .l{display:inline-block;opacity:0;transform:translateY(60px) rotateX(-70deg);filter:blur(12px);animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards;transform-origin:50% 100%}
+@keyframes letter{to{opacity:1;transform:none;filter:none}}
+h1 .gold{background:linear-gradient(100deg,var(--gold),var(--gold2),var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:letter .9s forwards,sheen 5s 1.5s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.role{font-size:clamp(1.1rem,2.6vw,1.8rem);font-weight:300;color:var(--mute);min-height:2.4em}
+.role b{color:var(--ink);font-weight:500}
+.caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-block;padding:.95rem 1.7rem;border-radius:99px;font-weight:500;text-decoration:none;border:1px solid var(--line);transition:transform .15s ease-out,background .25s;will-change:transform}
+.btn.p{background:var(--gold);color:#000;border-color:var(--gold)}
+.btn:hover{background:rgba(255,255,255,.07)}
+.btn.p:hover{background:var(--gold2)}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--mute);display:grid;justify-items:center;gap:.5rem}
+.scroll i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;background:rgba(5,5,16,.7);padding:1.1rem 0}
+.mq div{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite;font-size:1.4rem;font-weight:700;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45)}
+.mq span::after{content:"✦";margin-left:3rem;color:var(--gold);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(4rem,10vw,8rem) 0}
+.eyebrow{color:var(--gold);font-size:.8rem}
+h2{font-size:clamp(2rem,5.5vw,4rem);line-height:1.02;letter-spacing:-.04em;margin:.7rem 0 1rem;font-weight:800}
+.lead{color:var(--mute);max-width:36rem;margin:0 0 2.5rem;font-weight:300;font-size:1.1rem}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stat{background:var(--bg2);padding:1.8rem 1.5rem}
+.stat b{display:block;font-size:clamp(2.6rem,6vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--gold)}
+.stat span{color:var(--mute);font-size:.88rem}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.2rem;perspective:1200px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:.9rem;min-height:250px;padding:1.6rem;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(224,184,92,.22),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:rgba(224,184,92,.55)}
+.card:hover::before{opacity:1}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card>*{position:relative}
+.st{width:max-content;font-size:.7rem;padding:.25rem .7rem;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.st.d{background:rgba(224,184,92,.14);border-color:rgba(224,184,92,.5);color:var(--gold)}
+.card h3{margin:0;font-size:1.55rem;letter-spacing:-.03em;font-weight:700;line-height:1.1;transform:translateZ(30px)}
+.card p{margin:0;color:var(--mute);font-size:.92rem;font-weight:300}
+.card .go{margin-top:auto;color:var(--gold);font-size:.82rem}
+.sub{margin:3rem 0 1rem;font-size:.8rem;color:var(--mute)}
+/* modal */
+dialog{width:min(680px,94vw);max-height:88vh;overflow:auto;padding:2rem;border:1px solid rgba(224,184,92,.4);border-radius:24px;background:rgba(11,11,28,.96);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(224,184,92,.08)}
+dialog[open]{animation:dlg .45s cubic-bezier(.2,.9,.3,1.1)}
+dialog::backdrop{background:rgba(5,5,16,.75);backdrop-filter:blur(8px)}
+@keyframes dlg{from{opacity:0;transform:translateY(40px) scale(.94) rotateX(8deg)}}
+dialog h3{font-size:2.2rem;letter-spacing:-.04em;margin:.8rem 0 .3rem;line-height:1}
+dialog ul{padding-left:1.2rem;color:var(--mute)}
+dialog li::marker{color:var(--gold)}
+dialog .x{position:absolute;top:1rem;right:1rem;all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+dialog .x:hover{background:rgba(255,255,255,.08)}
+.lk a{margin-right:1.2rem;color:var(--gold);font-weight:500}
+/* contact */
+.cta{text-align:center;border:1px solid var(--line);border-radius:32px;padding:clamp(2.5rem,7vw,5rem) 1.5rem;background:radial-gradient(600px circle at 50% 0%,rgba(224,184,92,.14),transparent 70%),var(--bg2)}
+.cta .lead{margin-inline:auto}
+footer{padding:2rem 0 3rem;color:var(--mute);font-size:.82rem;text-align:center}
+@media (hover:none){#glow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv,h1 .l{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<header><b>Nelson Maina</b><a href="#work">Work</a><a href="#about">About</a><a class="hire" href="https://wa.me/254717840704" target="_blank" rel="noopener">Hire me</a></header>
+
+<main>
+<div class="wrap hero">
+ <span class="badge mono"><i></i>Available for projects</span>
+ <h1 id="name" aria-label="Nelson Maina"></h1>
+ <div class="role">I’m a <b id="typed"></b><span class="caret"></span></div>
+ <div class="btns"><a class="btn p mag" href="#work">View my work</a><a class="btn mag" href="#contact">Get in touch</a></div>
+ <div class="scroll mono"><span>scroll</span><i></i></div>
+</div>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="about"><div class="wrap">
+ <div class="rv"><span class="eyebrow mono">// about</span><h2>One developer. Concept to deployment.</h2>
+ <p class="lead">I’m Nelson Maina, a web and software developer in Kenya. I design and build every project myself, from the first sketch to the live launch, for businesses that need a clear, working digital presence.</p></div>
+ <div class="stats rv">
+  <div class="stat"><b data-n="10">0</b><span>projects built</span></div>
+  <div class="stat"><b data-n="4">0</b><span>delivered or live</span></div>
+  <div class="stat"><b data-n="4">0</b><span>products in development</span></div>
+  <div class="stat"><b data-n="100" data-s="%">0</b><span>designed and built by me</span></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="rv"><span class="eyebrow mono">// selected work</span><h2>Products I’ve shipped and am building.</h2>
+ <p class="lead">Select any project to read its case study.</p></div>
+ <div id="groups"></div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="cta rv">
+ <span class="eyebrow mono">// contact</span><h2>Have a project in mind?</h2>
+ <p class="lead">Let’s build something clear, fast and reliable. Message me on WhatsApp or email and I’ll reply with a plan and a quote.</p>
+ <div class="btns" style="justify-content:center"><a class="btn p mag" href="https://wa.me/254717840704" target="_blank" rel="noopener">WhatsApp 0717 840 704</a><a class="btn mag" href="mailto:machariamainanelson@gmail.com">machariamainanelson@gmail.com</a><a class="btn mag" href="https://www.linkedin.com/in/nelson-maina-5b2491387" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="https://github.com/Fleekdevops" target="_blank" rel="noopener">GitHub</a></div>
+</div></div></section>
+</main>
+<footer>© 2026 Nelson Maina</footer>
+
+<dialog id="dlg"><button class="x" aria-label="Close">✕</button><div id="dc"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const G="https://github.com/Fleekdevops/";
+const groups=[
+{t:"// delivered and live",i:[
+{n:"KEAF-G Hardware & Stores",s:"Completed",d:1,c:"Business website · E-commerce",o:"A digital storefront that makes construction materials and hardware easier to find and enquire about online. I designed and built it from scratch to deployment.",k:["Product categories and catalogue","Search and product discovery","WhatsApp enquiries and quotation requests","Business information and customer-focused presentation"],l:[["Live site","https://keaf-ghardwareandstores.vercel.app"],["Code",G+"keaf-ghardwareandstores"]]},
+{n:"MegaMind Distributors",s:"Completed",d:1,c:"Business website · Digital commerce",o:"A website for a plumbing, hardware and home-finishing supplier, where customers explore products, request quotations and contact the business directly.",k:["Catalogue and category browsing","Retail and bulk quotation requests","WhatsApp-integrated enquiries","Business profile, FAQs and contact details","Mobile-friendly customer journey"],l:[["Live site","https://megaminddistributors.vercel.app/"],["Code",G+"MegaMind-Distributors"]]},
+{n:"PracticalIQ",s:"Live",d:1,c:"AI education · Platform",o:"An educational platform that makes AI practical, with tools, ready-to-use prompts and step-by-step guides using examples relevant to African users.",k:["AI tools discovery and comparison","Copy-and-use prompt library","Educational guides","AI-powered content planning","Community and training interest features"],l:[["Live site","https://practicaliq.vercel.app/"],["Code",G+"PracticalIQ"]]},
+{n:"Curtain Cove",s:"Live",d:1,c:"Business website · Digital commerce",o:"A storefront for made-to-measure curtains that simplifies choosing a style, submitting measurements and requesting a quotation.",k:["Curtain collections and style browsing","Custom measurement request form","Fabric and colour selection","WhatsApp customer communication","Delivery and service information"],l:[["Live site","https://curtain-cove.vercel.app/"],["Code",G+"Curtain-Cove"]]}]},
+{t:"// in development",i:[
+{n:"Fleekdesk",s:"In development",c:"SaaS · Business software",o:"A customer support and helpdesk platform for organising support workflows and customer conversations.",l:[["Code",G+"Fleekdesk"]]},
+{n:"Fleek AI",s:"In development",c:"AI solutions · Web",o:"An AI-focused platform exploring intelligent tools, automation and AI-powered business experiences.",l:[["Code",G+"fleek-Ai-Web"]]},
+{n:"NafasiHealth",s:"In development",c:"Healthcare technology · Recruitment",o:"A recruitment platform that helps Kenyan nursing students, qualified nurses and healthcare professionals find relevant jobs.",l:[["Code",G+"NafasiHealth"]]},
+{n:"Fleekweb",s:"In development",c:"Web development",o:"A digital platform for web development services and digital solutions.",l:[["Code",G+"Fleekweb"]]}]},
+{t:"// prototypes and experiments",i:[
+{n:"Kenya Overwatch",s:"Prototype",c:"AI · Computer vision",o:"An MVP exploring intelligent monitoring, data-driven insights and how AI could support public safety.",l:[["Code",G+"KENYA_OVERWATCH"]]},
+{n:"Fleekdev",s:"Personal project",c:"Experiments",o:"A personal project recording experiments, technical creativity and continuous learning.",l:[["Code",G+"fleekdev"]]}]}];
+const $=s=>document.querySelector(s),all=[];
+const esc=s=>s.replace(/&/g,"&amp;");
+// name letters
+[["Nelson",0],["Maina",1]].forEach(([w,g],wi)=>{
+ const el=$("#name");if(wi)el.insertAdjacentHTML("beforeend","<br>");
+ [...w].forEach((ch,i)=>el.insertAdjacentHTML("beforeend",`<span class="l ${g?"gold":""}" style="animation-delay:${.15+(wi*6+i)*.055}s" aria-hidden="true">${ch}</span>`));
+});
+// typed roles
+const roles=["web developer","software builder","product designer","problem solver"];let ri=0,ci=0,del=0;
+(function type(){const w=roles[ri];ci+=del?-1:1;$("#typed").textContent=w.slice(0,ci);let t=del?35:75;
+ if(!del&&ci===w.length){del=1;t=1400}else if(del&&ci===0){del=0;ri=(ri+1)%roles.length;t=350}setTimeout(type,t)})();
+// marquee
+const names=groups.flatMap(g=>g.i.map(p=>p.n));
+$("#mq").innerHTML=[...names,...names].map(n=>`<span>${esc(n)}</span>`).join("");
+// cards
+const gr=$("#groups");
+groups.forEach(g=>{
+ gr.insertAdjacentHTML("beforeend",`<div class="sub mono">${g.t}</div>`);
+ const grid=document.createElement("div");grid.className="grid";
+ g.i.forEach(p=>{all.push(p);const b=document.createElement("button");b.className="card rv";
+  b.innerHTML=`<span class="st mono ${p.d?"d":""}">${p.s}</span><h3>${esc(p.n)}</h3><p>${p.c}</p><span class="go mono">Read case study</span>`;
+  b.onclick=()=>show(p);grid.appendChild(b)});
+ gr.appendChild(grid);
+});
+// tilt + spotlight
+document.querySelectorAll(".card").forEach(c=>{
+ c.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
+  c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`});
+ c.addEventListener("pointerleave",()=>c.style.transform="");
+});
+// modal
+const dlg=$("#dlg");
+function show(p){const k=p.k?`<ul>${p.k.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+ $("#dc").innerHTML=`<span class="st mono ${p.d?"d":""}">${p.s}</span><h3>${esc(p.n)}</h3><p class="mono" style="color:var(--gold);font-size:.8rem">${p.c}</p><p style="color:var(--mute)">${p.o}</p>${k}<p class="lk">${p.l.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join("")}</p>`;dlg.showModal()}
+dlg.querySelector(".x").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
+ e.target.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,s=el.dataset.s||"",t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.15});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains("card")?(i%3)*90:0)+"ms";io.observe(el)});
+// cursor glow + magnetic buttons
+const glow=$("#glow");addEventListener("pointermove",e=>{glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+document.querySelectorAll(".mag").forEach(b=>{
+ b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+ b.addEventListener("pointerleave",()=>b.style.transform="")});
+// three.js
+(function(){
+ if(!window.THREE)return;
+ const cv=$("#gl"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);C.position.z=7;
+ const grp=new THREE.Group();S.add(grp);
+ const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,1),new THREE.MeshBasicMaterial({color:0xe0b85c,wireframe:true,transparent:true,opacity:.55}));
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2,0),new THREE.MeshBasicMaterial({color:0xfff1c4,wireframe:true,transparent:true,opacity:.35}));
+ grp.add(ico,core);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.012,8,160),new THREE.MeshBasicMaterial({color:0x8a86ff,transparent:true,opacity:.5}));ring.rotation.x=1.2;grp.add(ring);
+ const N=1400,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const r=4+Math.random()*9,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);pos.set([r*Math.sin(b)*Math.cos(a),r*Math.sin(b)*Math.sin(a),r*Math.cos(b)],i*3)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf5f2ea,size:.025,transparent:true,opacity:.7}));S.add(pts);
+ let mx=0,my=0,sy=0;
+ addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ addEventListener("scroll",()=>sy=scrollY/innerHeight,{passive:true});
+ function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();grp.position.x=innerWidth>800?2.6:0;grp.scale.setScalar(innerWidth>800?1:.7)}
+ size();addEventListener("resize",size);
+ const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ let t=0;(function loop(){t+=.005;
+  ico.rotation.set(t*.8+my,t+mx,0);core.rotation.set(-t,t*1.3,0);ring.rotation.z=t*2;
+  const k=1+Math.sin(t*3)*.03;ico.scale.setScalar(k);
+  grp.position.y+=((-sy*1.6)-grp.position.y)*.06;grp.rotation.y+=(mx*.8+sy*.9-grp.rotation.y)*.05;
+  pts.rotation.y=t*.15+sy*.4;pts.rotation.x=my*.2;
+  C.position.x+=(mx*.8-C.position.x)*.04;C.position.y+=(-my*.6-C.position.y)*.04;C.lookAt(0,0,0);
+  R.render(S,C);if(!still)requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
