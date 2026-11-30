@@ -96,6 +96,50 @@ dialog .x:hover{background:rgba(255,255,255,.08)}
 footer{padding:2rem 0 3rem;color:var(--mute);font-size:.82rem;text-align:center}
 @media (hover:none){#glow{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv,h1 .l{opacity:1;transform:none;filter:none}}
+footer{padding-bottom:7rem!important}
+#dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;display:flex;gap:.55rem;padding:.55rem;border:1px solid var(--line);border-radius:22px;background:rgba(11,11,28,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;animation:dockin .9s 1.8s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes dockin{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translateX(-50%)}}
+#dock button{all:unset;cursor:pointer;position:relative;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.35rem;background:rgba(255,255,255,.06);transition:transform .25s cubic-bezier(.2,.9,.3,1.5),background .2s}
+#dock button:hover{transform:translateY(-12px) scale(1.2);background:rgba(224,184,92,.28)}
+#dock button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#dock button::after{content:attr(data-t);position:absolute;bottom:66px;left:50%;transform:translateX(-50%);font:500 .68rem "JetBrains Mono",monospace;background:#000;border:1px solid var(--line);padding:.2rem .55rem;border-radius:7px;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .2s}
+#dock button:hover::after{opacity:1}
+.w{position:fixed;z-index:60;width:min(470px,94vw);display:none;flex-direction:column;border:1px solid rgba(224,184,92,.45);border-radius:18px;background:rgba(11,11,28,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 60px rgba(224,184,92,.08);overflow:hidden}
+.w.on{display:flex;animation:dlg .45s cubic-bezier(.2,.9,.3,1.1)}
+.wt{display:flex;align-items:center;gap:.6rem;padding:.7rem .95rem;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;font:500 .76rem "JetBrains Mono",monospace;color:var(--mute)}
+.wt button{all:unset;width:26px;height:26px;border-radius:50%;background:#ff5f57;cursor:pointer;display:grid;place-items:center;color:#2b0000;font-size:.7rem;flex:none}.wt button::before{content:"✕"}.wt button:hover{background:#ff8a84}
+.wt button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wc{padding:1rem;overflow:auto;max-height:68vh}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1px;min-height:300px;perspective:1400px}
+.pg{padding:1.1rem;background:linear-gradient(160deg,#1a1830,#10101f);position:relative;overflow:hidden}
+.pg h4{margin:0 0 .5rem;font-size:1.4rem;letter-spacing:-.03em}
+.pg p{margin:0 0 .7rem;font-size:.85rem;color:var(--mute);font-weight:300}
+.note{position:absolute;padding:.5rem .7rem;border-radius:6px;font-size:.75rem;font-weight:500;color:#1a1300;cursor:grab;touch-action:none;user-select:none;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:box-shadow .2s}
+.note:active{cursor:grabbing;box-shadow:0 16px 30px rgba(0,0,0,.6)}
+.cover{position:absolute;inset:0;z-index:5;display:grid;place-content:center;gap:.5rem;text-align:center;cursor:pointer;border:0;color:#1a1300;background:linear-gradient(135deg,var(--gold),#a77c2c);transform-origin:left center;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .3s .7s;font:800 1.7rem "Sora",sans-serif}
+.cover small{font:500 .72rem "JetBrains Mono",monospace}
+.cover.open{transform:rotateY(-170deg);opacity:0;pointer-events:none}
+#pc{width:100%;height:auto;aspect-ratio:2/1;background:#0d0d1d;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair;display:block}
+.tools{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-top:.7rem}
+.sw{all:unset;width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.sw.s{border-color:#fff}
+.sm{all:unset;cursor:pointer;margin-left:auto;font:500 .72rem "JetBrains Mono",monospace;border:1px solid var(--line);padding:.3rem .7rem;border-radius:99px}
+.vin{width:150px;height:150px;margin:.4rem auto 1rem;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a14 0 3px,#17172a 3px 5px);position:relative;border:2px solid #000;box-shadow:0 0 40px rgba(224,184,92,.15)}
+.vin::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 9px #7c5b1a}
+.vin.p{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pl{display:flex;justify-content:center;gap:1rem;align-items:center}
+.pl button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#000;display:grid;place-items:center;font-size:1rem}
+.chat{height:210px;overflow:auto;display:flex;flex-direction:column;gap:.5rem;padding:.2rem}
+.b{max-width:82%;padding:.55rem .8rem;border-radius:14px;font-size:.85rem;animation:dlg .35s}
+.b.me{align-self:flex-end;background:var(--gold);color:#000;border-bottom-right-radius:4px}
+.b.bot{background:rgba(255,255,255,.08);border-bottom-left-radius:4px}
+.cf{display:flex;gap:.5rem;margin-top:.7rem}
+.cf input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:.6rem 1rem;color:var(--ink);font:inherit;font-size:.88rem}
+.cf button{all:unset;cursor:pointer;background:var(--gold);color:#000;padding:.6rem 1.1rem;border-radius:99px;font-weight:500;font-size:.85rem}
+.act{display:none;gap:.8rem;margin-top:.7rem;font-size:.85rem}
+.act a{color:var(--gold);font-weight:500}
+@media(max-width:640px){.w{left:3vw!important;top:76px!important}.wc{max-height:calc(100dvh - 250px)}.book{grid-template-columns:1fr}.pg+.pg{min-height:200px}}
 </style>
 </head>
 <body>
@@ -137,6 +181,23 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.82rem;text-align:center}
 </div></div></section>
 </main>
 <footer>© 2026 Nelson Maina</footer>
+
+<nav id="dock" aria-label="Apps">
+ <button data-a="w-j" data-t="About journal" aria-label="Open About journal">📓</button>
+ <button data-a="w-p" data-t="Sketchpad" aria-label="Open sketchpad">🎨</button>
+ <button data-a="w-m" data-t="Music" aria-label="Open music player">🎧</button>
+ <button data-a="w-c" data-t="Messages" aria-label="Open messages">💬</button>
+ <button data-go="#work" data-t="Projects" aria-label="Go to projects">🗂️</button>
+</nav>
+<section class="w" id="w-j" aria-label="About journal"><div class="wt"><button aria-label="Close"></button>nelson-journal.book</div><div class="wc"><div class="book">
+ <button class="cover" id="cv"><span>Nelson’s Journal</span><small>Tap to open</small></button>
+ <div class="pg"><h4>Hi, I’m Nelson.</h4><p>CEO at FleekTech, AI solutions builder and software developer in Kenya. I design and build every project myself, from sketch to launch.</p><p class="mono" style="color:var(--gold);font-size:.72rem">Drag the notes around →</p></div>
+ <div class="pg" id="nt"></div></div></div></section>
+<section class="w" id="w-p" aria-label="Sketchpad"><div class="wt"><button aria-label="Close"></button>sketchpad.app</div><div class="wc"><p class="mono" style="margin:0 0 .6rem;font-size:.78rem;color:var(--mute)">Bored? Draw something.</p><canvas id="pc" width="840" height="420"></canvas><div class="tools" id="tl"><button class="sm" id="cl">Reset</button></div></div></section>
+<section class="w" id="w-m" aria-label="Music player" style="width:min(340px,94vw)"><div class="wt"><button aria-label="Close"></button>focus-loop.mp3</div><div class="wc"><div class="vin" id="vn"></div><p style="text-align:center;margin:0 0 .8rem;font-size:.85rem;color:var(--mute)">Focus loop, made in the browser</p><div class="pl"><button id="pp" aria-label="Play or pause">▶</button></div></div></section>
+<section class="w" id="w-c" aria-label="Messages"><div class="wt"><button aria-label="Close"></button>messages: Nelson Maina</div><div class="wc"><div class="chat" id="ch" aria-live="polite"><div class="b bot">Hey 👋 Tell me about your project and I’ll get it to Nelson.</div></div>
+<div class="act" id="ac"><a id="aw" target="_blank" rel="noopener">Send on WhatsApp</a><a id="ae">Send by email</a></div>
+<div class="cf"><input id="ci" placeholder="Type your message" aria-label="Your message" maxlength="400"><button id="cs">Send</button></div></div></section>
 
 <dialog id="dlg"><button class="x" aria-label="Close">✕</button><div id="dc"></div></dialog>
 
@@ -204,6 +265,38 @@ const glow=$("#glow");addEventListener("pointermove",e=>{glow.style.transform=`t
 document.querySelectorAll(".mag").forEach(b=>{
  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
  b.addEventListener("pointerleave",()=>b.style.transform="")});
+// desk apps
+let zi=70;
+const wins=[...document.querySelectorAll(".w")];
+function closeW(w){w.classList.remove("on");if(w.id==="w-m")music(0)}
+function openW(id){const w=document.getElementById(id);if(!w.classList.contains("on")){w.classList.add("on");if(!w.dataset.p){const i=wins.indexOf(w);w.style.left=Math.max(8,(innerWidth-w.offsetWidth)/2+(i-1.5)*50)+"px";w.style.top=(90+i*26)+"px";w.dataset.p=1}}w.style.zIndex=++zi}
+document.querySelectorAll("#dock button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go)document.querySelector(b.dataset.go).scrollIntoView();else{const w=document.getElementById(b.dataset.a);if(w.classList.contains("on"))closeW(w);else openW(b.dataset.a)}}));
+function dragify(el,h,lim){let d=0,sx,sy,ox,oy;h.addEventListener("pointerdown",e=>{if(e.target.closest("button,input")||(lim&&innerWidth<=640))return;d=1;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;h.setPointerCapture(e.pointerId);if(lim)el.style.zIndex=++zi;e.stopPropagation()});
+ h.addEventListener("pointermove",e=>{if(!d)return;const pw=el.parentElement,mw=lim?innerWidth-100:pw.clientWidth-el.offsetWidth,mh=lim?innerHeight-190:pw.clientHeight-el.offsetHeight;el.style.left=Math.max(lim?0:0,Math.min(mw,ox+e.clientX-sx))+"px";el.style.top=Math.max(lim?8:0,Math.min(mh,oy+e.clientY-sy))+"px"});
+ h.addEventListener("pointerup",()=>d=0);h.addEventListener("pointercancel",()=>d=0);h.addEventListener("lostpointercapture",()=>d=0)}
+wins.forEach(w=>{w.querySelector(".wt button").onclick=()=>closeW(w);w.addEventListener("pointerdown",()=>w.style.zIndex=++zi);dragify(w,w.querySelector(".wt"),1)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg").open){const o=wins.filter(w=>w.classList.contains("on")).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(o)closeW(o)}});
+// journal
+$("#cv").onclick=e=>e.currentTarget.classList.add("open");
+[["AI prompt engineer","#f6d77a",12,14],["AI workflows","#ffb4a2",120,50],["FleekTech CEO","#b9e6c9",20,100],["Software tester","#bcd7ff",110,140],["Networks","#e3c9ff",14,190],["10 projects","#fff1c4",120,200]].forEach(([t,c,x,y],i)=>{
+ const n=document.createElement("div");n.className="note";n.textContent=t;n.style.cssText=`background:${c};left:${x}px;top:${y}px;transform:rotate(${(i%2?3:-4)}deg)`;$("#nt").appendChild(n);dragify(n,n,0)});
+// sketchpad
+const cv=$("#pc"),cx=cv.getContext("2d");let col="#e0b85c",dn=0;cx.lineCap="round";cx.lineJoin="round";cx.lineWidth=6;
+["#e0b85c","#ff7a90","#7ad7ff","#8a86ff","#6ee7a5","#ffffff"].forEach((c,i)=>{const s=document.createElement("button");s.className="sw"+(i?"":" s");s.style.background=c;s.setAttribute("aria-label","Colour "+c);s.onclick=()=>{col=c;document.querySelectorAll(".sw").forEach(x=>x.classList.remove("s"));s.classList.add("s")};$("#tl").insertBefore(s,$("#cl"))});
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.addEventListener("pointerdown",e=>{dn=1;cv.setPointerCapture(e.pointerId);cx.strokeStyle=col;cx.beginPath();const[x,y]=pt(e);cx.moveTo(x,y);cx.lineTo(x+.1,y);cx.stroke()});
+cv.addEventListener("pointermove",e=>{if(!dn)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()});
+cv.addEventListener("pointerup",()=>dn=0);$("#cl").onclick=()=>cx.clearRect(0,0,cv.width,cv.height);
+// music
+let ac,mt,pl=0;const sc=[0,3,5,7,10,12,10,7,5,3];
+function music(on){pl=on;$("#vn").classList.toggle("p",!!on);$("#pp").textContent=on?"❚❚":"▶";clearInterval(mt);if(!on)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();let i=0;
+ mt=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type="triangle";o.frequency.value=196*Math.pow(2,sc[i%sc.length]/12)*(i%20<10?1:.75);i++;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.65)},300)}
+$("#pp").onclick=()=>music(!pl);
+// messages
+function send(){const v=$("#ci").value.trim();if(!v)return;const ch=$("#ch"),add=(c,t)=>{const d=document.createElement("div");d.className="b "+c;d.textContent=t;ch.appendChild(d);ch.scrollTop=ch.scrollHeight};add("me",v);$("#ci").value="";
+ const m="Hi Nelson, I saw your portfolio. "+v;$("#aw").href="https://wa.me/254717840704?text="+encodeURIComponent(m);$("#ae").href="mailto:machariamainanelson@gmail.com?subject="+encodeURIComponent("Project enquiry")+"&body="+encodeURIComponent(m);
+ setTimeout(()=>{add("bot","Got it, thank you! Tap below to deliver this to Nelson.");$("#ac").style.display="flex"},700)}
+$("#cs").onclick=send;$("#ci").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 // three.js
 (function(){
  if(!window.THREE)return;
