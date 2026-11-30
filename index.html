@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050510">
-<title>Nelson Maina | Web &amp; Software Developer</title>
+<title>Nelson Maina | AI Solutions &amp; Software Developer</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050510;--bg2:#0b0b1c;--ink:#f5f2ea;--mute:#9a98ad;--gold:#e0b85c;--gold2:#fff1c4;--line:rgba(255,255,255,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -106,7 +106,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.82rem;text-align:center}
 <div class="wrap hero">
  <span class="badge mono"><i></i>Available for projects</span>
  <h1 id="name" aria-label="Nelson Maina"></h1>
- <div class="role">I’m a <b id="typed"></b><span class="caret"></span></div>
+ <div class="role">I’m <b id="typed"></b><span class="caret"></span></div>
  <div class="btns"><a class="btn p mag" href="#work">View my work</a><a class="btn mag" href="#contact">Get in touch</a></div>
  <div class="scroll mono"><span>scroll</span><i></i></div>
 </div>
@@ -115,7 +115,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.82rem;text-align:center}
 
 <section id="about"><div class="wrap">
  <div class="rv"><span class="eyebrow mono">// about</span><h2>One developer. Concept to deployment.</h2>
- <p class="lead">I’m Nelson Maina, a web and software developer in Kenya. I design and build every project myself, from the first sketch to the live launch, for businesses that need a clear, working digital presence.</p></div>
+ <p class="lead">I’m Nelson Maina, CEO at FleekTech and an AI solutions and software developer in Kenya. I design and build every project myself, from the first sketch to the live launch, for businesses that need a clear, working digital presence.</p></div>
  <div class="stats rv">
   <div class="stat"><b data-n="10">0</b><span>projects built</span></div>
   <div class="stat"><b data-n="4">0</b><span>delivered or live</span></div>
@@ -133,7 +133,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.82rem;text-align:center}
 <section id="contact"><div class="wrap"><div class="cta rv">
  <span class="eyebrow mono">// contact</span><h2>Have a project in mind?</h2>
  <p class="lead">Let’s build something clear, fast and reliable. Message me on WhatsApp or email and I’ll reply with a plan and a quote.</p>
- <div class="btns" style="justify-content:center"><a class="btn p mag" href="https://wa.me/254717840704" target="_blank" rel="noopener">WhatsApp 0717 840 704</a><a class="btn mag" href="mailto:machariamainanelson@gmail.com">machariamainanelson@gmail.com</a><a class="btn mag" href="https://www.linkedin.com/in/nelson-maina-5b2491387" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="https://github.com/Fleekdevops" target="_blank" rel="noopener">GitHub</a></div>
+ <div class="btns" style="justify-content:center"><a class="btn p mag" href="https://wa.me/254717840704" target="_blank" rel="noopener">WhatsApp 0717 840 704</a><a class="btn mag" href="tel:+254111839718">Call 0111 839 718</a><a class="btn mag" href="mailto:machariamainanelson@gmail.com">machariamainanelson@gmail.com</a><a class="btn mag" href="https://www.linkedin.com/in/nelson-maina-5b2491387" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="https://github.com/Fleekdevops" target="_blank" rel="noopener">GitHub</a></div>
 </div></div></section>
 </main>
 <footer>© 2026 Nelson Maina</footer>
@@ -165,7 +165,7 @@ const esc=s=>s.replace(/&/g,"&amp;");
  [...w].forEach((ch,i)=>el.insertAdjacentHTML("beforeend",`<span class="l ${g?"gold":""}" style="animation-delay:${.15+(wi*6+i)*.055}s" aria-hidden="true">${ch}</span>`));
 });
 // typed roles
-const roles=["web developer","software builder","product designer","problem solver"];let ri=0,ci=0,del=0;
+const roles=["a web developer","an AI bot developer","an AI prompt engineer","an AI workflows expert","the CEO at FleekTech","a software tester","a computer networks specialist","an AI solutions and software developer"];let ri=0,ci=0,del=0;
 (function type(){const w=roles[ri];ci+=del?-1:1;$("#typed").textContent=w.slice(0,ci);let t=del?35:75;
  if(!del&&ci===w.length){del=1;t=1400}else if(del&&ci===0){del=0;ri=(ri+1)%roles.length;t=350}setTimeout(type,t)})();
 // marquee
